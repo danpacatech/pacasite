@@ -1,8 +1,8 @@
 ---
 title: Duo Amal
 discipline: Music
-featured: true
-status: upcoming
+featured: false
+status: past
 date_label: Nov. 28-30
 date_start: 2026-11-28T19:30
 date_end: 2026-11-30T22:00
@@ -13,6 +13,8 @@ summary: “We are not here to offer answers. We are here to offer
 image: /assets/uploads/duo_amal_092126_gold-logo-1-.jpg
 ticket_url: https://tickets.eriereader.com/events/duo-amal
 price: $100
+playbill: /assets/uploads/dav2.pdf
+gallery: /assets/uploads/_dsc5560-1-.jpg
 bios_live: false
 ---
 November 28-30, 7:30 PACA Erie PA
