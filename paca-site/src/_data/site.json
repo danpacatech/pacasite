@@ -1,17 +1,17 @@
 {
-  "youtube": "https://www.youtube.com/paca1505",
-  "facebook": "https://www.facebook.com/paca1505/",
-  "tickets": "https://tickets.eriereader.com/organizations/performing-artists-collective-alliance",
-  "theme": "fall",
+  "theme": "whos-holiday",
   "name": "PACA",
-  "whatshere_intro": "PACA is home to a collective of artists, makers, and entrepreneurs. Here's who you'll find in the building at 1505 State Street.",
+  "fullName": "Performing Arts Collective Alliance",
+  "address": "1505 State Street, Erie, PA 16501",
   "phone": "(814) 434-0687",
+  "phoneHref": "tel:+(814) 434-0687",
   "url": "https://paca1505.org",
+  "tickets": "https://tickets.eriereader.com/organizations/performing-artists-collective-alliance",
   "donate": "https://www.zeffy.com",
   "instagram": "https://www.instagram.com/paca1505/",
-  "address": "1505 State Street, Erie, PA 16501",
-  "phoneHref": "tel:+(814) 434-0687",
+  "facebook": "https://www.facebook.com/paca1505/",
+  "merch": "https://paca-merch.square.site/",
+  "youtube": "https://www.youtube.com/paca1505",
   "tiktok": "https://www.tiktok.com/@pacatheatre1505",
-  "fullName": "Performing Arts Collective Alliance",
-  "merch": "https://paca-merch.square.site/"
+  "whatshere_intro": "PACA is home to a collective of artists, makers, and entrepreneurs. Here's who you'll find in the building at 1505 State Street."
 }
