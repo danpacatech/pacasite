@@ -1,7 +1,7 @@
 ---
 title: Who's Holiday
 discipline: Theatre
-featured: false
+featured: true
 status: upcoming
 date_label: December 17-19
 date_start: 2026-12-17T19:30
@@ -12,7 +12,7 @@ summary: |-
   Celebrate the holidays with Cindy Lou Who
 image: /assets/uploads/paca-poster-20260919-1038-3x.png
 ticket_url: https://tickets.eriereader.com/events/whos-holiday-240762
-bios_live: false
+bios_live: true
 ---
 WHO’S HOLIDAY! Is a wildly funny and heartfelt adults-only comedy that tells the story of Cindy Lou Who as she recalls that Christmas Eve she first met the Grinch and the twisted turn of events her life has now taken.
 
