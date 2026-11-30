@@ -1,7 +1,7 @@
 ---
 name: Alison Harper
-role: Board Member
+role: Vice President
 group: Board
 photo: /assets/uploads/a.jpeg
-order: 5
+order: 2
 ---
