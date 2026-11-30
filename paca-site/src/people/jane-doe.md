@@ -1,6 +1,6 @@
 ---
 name: Margo Wolfe, Ph.D.
-role: Board President
+role: Board Member
 group: Board
 photo: /assets/uploads/m.jpeg
 order: 1
