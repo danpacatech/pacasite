@@ -10,7 +10,7 @@ showtime: December 17-19,  7:30 PM
 summary: |-
   You saw her last when she was just two
   Celebrate the holidays with Cindy Lou Who
-image: ""
+image: /assets/uploads/att.-vwjfzrefuzvgik3wriktuvbqxah66erieikkb2mzni.jpeg
 ticket_url: https://tickets.eriereader.com/events/whos-holiday-240762
 bios_live: true
 ---
