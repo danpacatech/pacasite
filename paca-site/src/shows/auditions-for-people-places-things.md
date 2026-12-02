@@ -2,7 +2,7 @@
 title: "Auditions for People, Places & Things "
 discipline: Auditions
 featured: false
-status: upcoming
+status: past
 date_label: November 30 and December 1
 date_start: ""
 showtime: 6:00 PM -7:30 PM
