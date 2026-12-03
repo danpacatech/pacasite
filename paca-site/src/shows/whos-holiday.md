@@ -3,7 +3,7 @@ title: Who's Holiday
 discipline: Theatre
 featured: true
 status: upcoming
-date_label: December 17-19
+date_label: ""
 date_start: 2026-12-17T19:30
 date_end: 2026-12-19T17:00
 showtime: December 17-19,  7:30 PM
