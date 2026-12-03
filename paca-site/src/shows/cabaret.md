@@ -3,7 +3,7 @@ title: Cabaret
 discipline: Theatre
 featured: false
 status: upcoming
-date_label: Jan 8-23
+date_label: Jan 8,9, 15,16,22 & 23 7:30PM Jan 10 & 17 5:00PM
 date_start: 2027-01-08T19:30
 date_end: 2027-01-23T22:00
 summary: Berlin, 1929. Writer Cliff Bradshaw falls in with Sally Bowles, the
