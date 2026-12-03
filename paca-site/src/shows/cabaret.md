@@ -10,7 +10,7 @@ summary: Berlin, 1929. Writer Cliff Bradshaw falls in with Sally Bowles, the
   Klub's star singer, while the Emcee keeps the party going and the Nazis rise
   to power outside. PACA opens its 2027 season with Kander and Ebb's
   Tony-winning musical, directed by Patty Corella.
-image: /assets/uploads/cabaret-poster.jpg
+image: /assets/uploads/cabaret-poster-cast-.jpg
 ticket_url: https://tickets.eriereader.com/events/cabaret
 price: $20 Admission, $100 Kit Kat Klub Cabaret Table for 2
 bios_live: false
