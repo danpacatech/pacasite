@@ -1,7 +1,7 @@
 ---
 name: Cabaret
 date: 2027-01-09
-time: 7;30 PM
+time: 7:30 PM
 active: true
 slots:
   - capacity: 1
