@@ -3,8 +3,9 @@ title: People, Places & Things
 discipline: Theatre
 featured: false
 status: upcoming
-date_start: 2027-03-05T19:30
+date_start: 2027-03-12T19:30
 date_end: 2027-03-27T22:52
+showtime: 7:30pm Sunday matinee 2:00pm
 summary: Emma is an actress, and she's very good at playing a part. In rehab,
   that's the problem. Duncan Macmillan's gripping, darkly funny drama about
   addiction, honesty and getting real.
