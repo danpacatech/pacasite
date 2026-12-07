@@ -7,7 +7,16 @@
   <link rel="icon" type="image/png" href="/assets/paca-circle.png">
 </head>
 <body>
-  <!-- Decap CMS -->
+  <!-- Decap CMS: started by hand so it can pick its branch -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js"></script>
+  <script>
+    // The staging copy (staging--*.netlify.app) edits the staging branch.
+    // Everywhere else, including the live site, edits main as before.
+    // Everything else still comes from config.yml.
+    var onStaging = location.hostname.indexOf('staging--') === 0;
+    if (onStaging) document.title = 'PACA STAGING: Content Manager';
+    CMS.init({ config: { backend: { branch: onStaging ? 'staging' : 'main' } } });
+  </script>
 </body>
 </html>

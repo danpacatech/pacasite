@@ -1,7 +1,17 @@
 import { getStore } from "@netlify/blobs";
 
 const ADMIN_EMAILS = ["dan@paca1505.org", "megs@paca1505.org"];
-const SITE_URL = process.env.URL || "https://paca1505.org";
+const LIVE_URL = process.env.URL || "https://paca1505.org";
+
+// Staging copies (branch deploys and deploy previews have "--" in their
+// address) keep their own signups, read their own events, and never email.
+function isStaging(req, context) {
+  const c = context && context.deploy && context.deploy.context;
+  if (c === "branch-deploy" || c === "deploy-preview") return true;
+  try { return new URL(req.url).hostname.includes("--"); } catch (e) { return false; }
+}
+let STAGING = false;
+let SITE_URL = LIVE_URL;
 
 const j = (o, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -12,6 +22,7 @@ const clean = (s, n) => String(s == null ? "" : s).trim().slice(0, n);
 async function sendEmail(to, subject, html) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
+  if (STAGING) { console.log("[staging] email not sent:", subject); return; }
   const recipients = Array.isArray(to) ? to : [to];
   await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -39,9 +50,12 @@ function emailHtml(title, body) {
 </body></html>`;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const expected = process.env.VOLUNTEER_PASSWORD || "";
   const url = new URL(req.url);
+  STAGING = isStaging(req, context);
+  SITE_URL = STAGING ? url.origin : LIVE_URL;
+  const STORE_NAME = STAGING ? "paca-volunteer-staging" : "paca-volunteer";
   const action = url.searchParams.get("action") || "";
   const qp = (k) => url.searchParams.get(k) || "";
 
@@ -49,7 +63,7 @@ export default async (req) => {
   if (action === "cancel") {
     const token = clean(qp("token"), 60);
     if (!token) return j({ error: "invalid token" }, 400);
-    const store = getStore("paca-volunteer");
+    const store = getStore(STORE_NAME);
     const signups = await store.get("signups", { type: "json" }) || [];
     const idx = signups.findIndex(s => s.cancelToken === token);
     if (idx === -1) return j({ error: "not found" }, 404);
@@ -85,7 +99,7 @@ export default async (req) => {
 
   let body = {};
   if (req.method === "POST") { try { body = await req.json(); } catch (e) {} }
-  const store = getStore("paca-volunteer");
+  const store = getStore(STORE_NAME);
   const get = async (k, d) => { const v = await store.get(k, { type: "json" }); return v == null ? d : v; };
 
   if (action === "events") {

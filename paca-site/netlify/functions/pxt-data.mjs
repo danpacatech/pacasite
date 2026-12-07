@@ -17,12 +17,21 @@ const json = (body, status = 200) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" }
   });
 
-export default async (req) => {
+// Staging copies (branch deploys and deploy previews have "--" in their
+// address) use their own expense data so tests never touch the real books.
+function isStaging(req, context) {
+  const c = context && context.deploy && context.deploy.context;
+  if (c === "branch-deploy" || c === "deploy-preview") return true;
+  try { return new URL(req.url).hostname.includes("--"); } catch (e) { return false; }
+}
+
+export default async (req, context) => {
   /* Strong consistency matters here: this function reads the whole state,
    * edits one record and writes it back. On the default eventually
    * consistent read, two saves a few seconds apart could read stale data
    * and drop the first one. */
-  const store = getStore({ name: STORE, consistency: "strong" });
+  const storeName = isStaging(req, context) ? STORE + "-staging" : STORE;
+  const store = getStore({ name: storeName, consistency: "strong" });
   const url = new URL(req.url);
 
   if (PASS) {

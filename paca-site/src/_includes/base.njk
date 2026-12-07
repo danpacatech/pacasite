@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="/assets/paca-circle.png">
 <link rel="apple-touch-icon" href="/assets/paca-circle.png">
 <meta name="theme-color" content="#2B0B3E">
-{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if noindex or not deploy.isLive %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
 <script type="application/ld+json">
 {
@@ -56,6 +56,20 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+{%- if not deploy.isLive %}
+{# Staging copy only: a visible marker, and site forms are switched off so test
+   submissions never reach the real inboxes or use Netlify form credits. #}
+<div style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#ED2375;color:#fff;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.3);pointer-events:none">Staging copy: not live</div>
+<script>
+document.addEventListener('submit',function(e){
+  var f=e.target;
+  if(!f||!f.hasAttribute('data-netlify'))return;
+  e.preventDefault();
+  var b=f.querySelector('[type=submit],button');
+  if(b){b.textContent='Forms are off on the staging copy';b.disabled=true;}
+},true);
+</script>
+{%- endif %}
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="grain"></div>
 <div class="spot" id="spot"></div>

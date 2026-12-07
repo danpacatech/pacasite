@@ -2,8 +2,12 @@
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
-User-agent: *
+{% if deploy.isLive %}User-agent: *
 Allow: /
 Disallow: /admin/
 
 Sitemap: {{ "/sitemap.xml" | absUrl(site.url) }}
+{%- else %}# Staging copy: keep search engines out entirely
+User-agent: *
+Disallow: /
+{%- endif %}

@@ -5,14 +5,22 @@ const j = (o, s = 200) =>
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const clean = (s, n) => String(s == null ? "" : s).trim().slice(0, n);
 
-export default async (req) => {
+// Staging copies (branch deploys and deploy previews have "--" in their
+// address) use their own board data so tests never touch the real portal.
+function isStaging(req, context) {
+  const c = context && context.deploy && context.deploy.context;
+  if (c === "branch-deploy" || c === "deploy-preview") return true;
+  try { return new URL(req.url).hostname.includes("--"); } catch (e) { return false; }
+}
+
+export default async (req, context) => {
   const expected = process.env.BOARD_PASSWORD || "";
   if (!expected || (req.headers.get("x-board-key") || "") !== expected) {
     return j({ error: "unauthorized" }, 401);
   }
 
   let store;
-  try { store = getStore("paca-board"); }
+  try { store = getStore(isStaging(req, context) ? "paca-board-staging" : "paca-board"); }
   catch (e) { return j({ error: "storage unavailable" }, 500); }
 
   const url = new URL(req.url);
