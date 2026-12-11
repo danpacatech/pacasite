@@ -54,6 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 {% if paymentspring %}<link rel="stylesheet" type="text/css" href="https://checkout.paymentspring.com/assets/application.css">{% endif %}
 <link rel="stylesheet" href="/assets/style.css">
+<script>/* phone address bar follows the site theme; default keeps the brand purple */(function(){var r=document.documentElement,t=r.getAttribute('data-theme');if(!t||t==='default')return;var c=getComputedStyle(r).getPropertyValue('--ink').trim(),m=document.querySelector('meta[name="theme-color"]');if(c&&m)m.setAttribute('content',c);})();</script>
 </head>
 <body>
 {%- if not deploy.isLive %}
