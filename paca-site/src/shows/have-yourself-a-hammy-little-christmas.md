@@ -2,7 +2,7 @@
 title: Have Yourself a Hammy Little Christmas
 discipline: Theatre
 featured: false
-status: upcoming
+status: past
 date_label: Dec 11-12
 date_start: 2026-12-11T19:30
 date_end: 2026-12-12T22:00

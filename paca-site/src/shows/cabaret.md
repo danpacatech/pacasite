@@ -1,7 +1,7 @@
 ---
 title: Cabaret
 discipline: Theatre
-featured: false
+featured: true
 status: upcoming
 date_label: Jan 8,9, 15,16,22 & 23 7:30PM Jan 10 & 17 5:00PM
 date_start: 2027-01-08T19:30
