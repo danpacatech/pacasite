@@ -10,7 +10,7 @@ showtime: 7:30 PM
 summary: Have Yourself a Hammy Little Christmas is a live comedy spectacular at
   PACA, running Friday, December 11 and Saturday, December 12 at 7:30 PM.
   Staring Lisa Ann The Glam Ham and friends.
-image: /assets/uploads/paca-poster-20260921-1154-3x.png
+image: /assets/uploads/paca-poster-20260921-1154-3x.jpg
 ticket_url: https://tickets.eriereader.com/events/have-yourself-a-hammy-little-christmas
 price: $25
 bios_live: false

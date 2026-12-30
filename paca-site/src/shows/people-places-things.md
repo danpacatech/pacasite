@@ -9,7 +9,7 @@ showtime: 7:30pm Sunday matinee 2:00pm
 summary: Emma is an actress, and she's very good at playing a part. In rehab,
   that's the problem. Duncan Macmillan's gripping, darkly funny drama about
   addiction, honesty and getting real.
-image: /assets/uploads/people-places-and-things-poster.png
+image: /assets/uploads/people-places-and-things-poster.jpg
 ticket_url: https://tickets.eriereader.com/events/people-places-things
 price: $20
 bios_live: false

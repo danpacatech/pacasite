@@ -9,7 +9,7 @@ date_end: 2026-11-01T01:00
 showtime: 7:30
 summary: On October 31 at 7:30 PM, the Mayer Building opens for a late-night
   costume party that's part floor show, part mad-science lab, and entirely ours.
-image: /assets/uploads/paca-poster-20260920-1049_1x.png
+image: /assets/uploads/paca-poster-20260920-1049_1x.jpg
 ticket_url: https://tickets.eriereader.com/events/halloween-party-10-31-2026
 price: $5 in Costume $10 not
 bios_live: false

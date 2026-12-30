@@ -11,7 +11,7 @@ summary: Martin Gray has everything. He is fifty, he has just won the Pritzker
   Prize, he is about to be profiled on national television, and he is still in
   love with his wife. He also has a secret, and when he finally says it out loud
   to his oldest friend, the letter that follows detonates his household.
-image: /assets/uploads/goat-poster.png
+image: /assets/uploads/goat-poster.jpg
 ticket_url: https://tickets.eriereader.com/events/the-goat-or-who-is-sylvia
 price: $20
 bios_live: false

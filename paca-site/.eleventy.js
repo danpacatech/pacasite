@@ -2,6 +2,7 @@ module.exports = function (eleventyConfig) {
   // Copy static assets and the CMS admin straight through to the build
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/ppb.html": "ppb/index.html" });
   eleventyConfig.addPassthroughCopy({ "src/plb.html": "plb/index.html" });
   eleventyConfig.addPassthroughCopy({ "src/tix.html": "tix/index.html" });

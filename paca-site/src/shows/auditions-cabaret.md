@@ -8,7 +8,7 @@ date_start: 2026-10-11T18:00
 date_end: 2026-10-11T22:00
 showtime: 6:00
 summary: Auditions for our 2027 season opener Cabaret.
-image: /assets/uploads/cabaret-marquee-1465x1496-1-.png
+image: /assets/uploads/cabaret-marquee-1465x1496-1-.jpg
 bios_live: false
 ---
 Auditions for Cabaret, directed by Patty Corella will be held at 6:00 on October 11 at PACA. An accompanist will be provided. Contact us with any questions.

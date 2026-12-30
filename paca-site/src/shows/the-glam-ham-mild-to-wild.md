@@ -8,7 +8,7 @@ date_start: 2026-08-14T07:18
 date_end: 2026-08-15T19:30
 showtime: 7:30 PM
 summary: A Night of comedy featuring Lisa Ann The Glam Ham and Friends!
-image: /assets/uploads/glamwithqr.png
+image: /assets/uploads/glamwithqr.jpg
 ticket_url: https://tickets.eriereader.com/events/the-glam-ham-mild-to-wild
 ---
 # Hi, I’m Lisa Ann 

@@ -10,7 +10,7 @@ showtime: Nov 6, 7:30, Nov 7, 2:00,7:30, Nov 8, 6:00
 summary: "Cady Heron spent her childhood homeschooled on an African savanna.
   Nothing about that prepared her for the wild and vicious ways of her strange
   new home: suburban Illinois."
-image: /assets/uploads/paca-poster-20260909-0644-3x.png
+image: /assets/uploads/paca-poster-20260909-0644-3x.jpg
 ticket_url: https://tickets.eriereader.com/events/mean-girls-jr
 price: $20
 playbill: /assets/uploads/mgpbv2.pdf
