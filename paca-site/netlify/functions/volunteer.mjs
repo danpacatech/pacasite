@@ -19,14 +19,18 @@ const j = (o, s = 200) =>
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const clean = (s, n) => String(s == null ? "" : s).trim().slice(0, n);
 
-async function sendEmail(to, subject, html) {
+// Pass onceKey for emails the hourly check sends. Resend ignores a repeat of the
+// same key for 24 hours, so each one goes out once. A failed send can retry.
+async function sendEmail(to, subject, html, onceKey) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
   if (STAGING) { console.log("[staging] email not sent:", subject); return; }
   const recipients = Array.isArray(to) ? to : [to];
+  const headers = { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" };
+  if (onceKey) headers["Idempotency-Key"] = encodeURIComponent(onceKey).slice(0, 256);
   await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       from: "PACA Volunteers <volunteers@paca1505.org>",
       reply_to: ["dan@paca1505.org", "megs@paca1505.org"],
@@ -220,14 +224,13 @@ export default async (req, context) => {
 
     for (const ev of events) {
       if (!ev.date) continue;
-      const evTime = new Date(`${ev.date}${ev.time ? "T" + to24(ev.time) : "T19:00:00"}`).getTime();
-      const hrs = (evTime - now) / 36e5;
+      const hrs = (erieTime(ev.date, ev.time) - now) / 36e5;
 
       // 48hr volunteer reminders (between 47 and 49 hrs out)
       if (hrs >= 47 && hrs <= 49) {
         const evSignups = signups.filter(s => s.eventId === ev.id);
         for (const s of evSignups) {
-          const cancelUrl = `${SITE_URL}/volunteer/?action=cancel&token=${s.cancelToken}`;
+          const cancelUrl = `${SITE_URL}/vol-schedule/?action=cancel&token=${s.cancelToken}`;
           const cal = calLinks(ev.name, ev.date, ev.time, s.slotRole);
           await sendEmail(s.email,
             `Reminder: ${ev.name} is in 2 days`,
@@ -245,7 +248,8 @@ export default async (req, context) => {
                </p>
                <p>Thank you for volunteering at PACA!</p>
                <p><a href="${cancelUrl}" style="color:#ED2375">Need to cancel? Click here.</a></p>`
-            )
+            ),
+            `volunteer-reminder/${s.id}/${ev.date}`
           );
           sent48++;
         }
@@ -270,7 +274,8 @@ export default async (req, context) => {
                ${slotSummary}
              </table>
              <p style="color:#6a5a78">Total: ${evSignups.length} volunteer${evSignups.length !== 1 ? "s" : ""}</p>`
-          )
+          ),
+          `volunteer-roster/${ev.id}/${ev.date}`
         );
         sent12++;
       }
@@ -282,19 +287,30 @@ export default async (req, context) => {
 };
 
 function to24(t) {
-  const m = t.match(/(\d+):(\d+)\s*(am|pm)/i);
+  const m = t.match(/(\d+):(\d+)\s*(am|pm)/i) || t.match(/(\d+):(\d+)/);
   if (!m) return "19:00:00";
   let h = parseInt(m[1]);
   const min = m[2];
-  const ap = m[3].toLowerCase();
+  const ap = (m[3] || "").toLowerCase();
   if (ap === "pm" && h !== 12) h += 12;
   if (ap === "am" && h === 12) h = 0;
+  if (!ap && h >= 1 && h <= 8) h += 12; // typed without AM/PM: "7:30" and "2:00" mean PM
   return `${String(h).padStart(2,"0")}:${min}:00`;
 }
 
-function calLinks(name, date, time, role) {
+// Event times are Erie time, but Netlify's clock is UTC. Returns the exact moment
+// (in ms) for a date and time like "2027-02-13", "7:30 PM", daylight saving included.
+function erieTime(date, time) {
   const t24 = time ? to24(time) : "19:00:00";
-  const startMs = new Date(`${date}T${t24}Z`).getTime();
+  const near = new Date(Date.parse(`${date}T${t24}Z`) + 5 * 36e5);
+  if (isNaN(near)) return NaN;
+  const zone = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "longOffset" })
+    .formatToParts(near).find(p => p.type === "timeZoneName").value; // like "GMT-05:00"
+  return Date.parse(`${date}T${t24}${zone.slice(3)}`);
+}
+
+function calLinks(name, date, time, role) {
+  const startMs = erieTime(date, time);
   const endMs = startMs + 3 * 60 * 60 * 1000;
   const fmt = ms => new Date(ms).toISOString().replace(/[-:]/g,"").slice(0,15) + "Z";
   const startDT = fmt(startMs), endDT = fmt(endMs);
