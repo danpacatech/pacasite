@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Get Involved
-description: Donate, volunteer, become a member, or shop merch in support of PACA in Erie, PA.
+description: Donate, sponsor, volunteer, become a member, or shop merch in support of PACA in Erie, PA.
 ---
 <section class="page-head">
   <div class="wrap">
@@ -15,6 +15,7 @@ description: Donate, volunteer, become a member, or shop merch in support of PAC
   <div class="wrap">
     <div class="involve">
       <div class="inv rv"><div class="ic" style="color:var(--magenta)">♥</div><h4>Donate</h4><p>Every gift keeps the lights on and the stage open. Through our donation platform, 100% of your gift reaches PACA.</p><a href="/donate/">Support PACA →</a></div>
+      <div class="inv rv"><div class="ic" style="color:var(--cyan)">▲</div><h4>{{ sponsorship.card_title }}</h4><p>{{ sponsorship.card_text | replace("{price}", sponsorship.levels[0].price if sponsorship.levels.length else "") }}</p><a href="/sponsor/">{{ sponsorship.card_link }} →</a></div>
       <div class="inv rv"><div class="ic" style="color:var(--lime)">✶</div><h4>Volunteer</h4><p>Ushers, crew, box office, load-in and front-of-house. No experience needed, just enthusiasm.</p><a href="/volunteer/">Join the crew →</a></div>
       <div class="inv rv"><div class="ic" style="color:var(--yellow)">◆</div><h4>Audition</h4><p>Casting calls and audition details for upcoming PACA productions.</p><a href="/auditions/">Audition info →</a></div>
     </div>

@@ -221,6 +221,42 @@ collections:
       - { label: "Cast bios URL (optional)", name: bios_url, widget: string, required: false, hint: "Link to the archived cast bios page, e.g. /past/bad-auditions-bios/" }
       - { label: "Live bios active", name: bios_live, widget: boolean, default: false, required: false, hint: "Turn on to point Meet the Cast to /bios/. Use only for the current active show." }
 
+  - name: sponsorship
+    label: "Sponsor Page"
+    files:
+      - name: page
+        label: "Sponsor Page"
+        file: "paca-site/src/_data/sponsorship.json"
+        description: "Everything on paca1505.org/sponsor/: text, levels, prices and contact. Also the Sponsor card on Get Involved and the home page."
+        fields:
+          - { label: "Small label above the headline", name: eyebrow, widget: string, required: false }
+          - { label: "Headline", name: headline, widget: string }
+          - { label: "Headline, italic accent", name: headline_accent, widget: string, required: false }
+          - { label: "Intro", name: intro, widget: text, pattern: &proper_name ['^(?![\s\S]*Performing Artists Collective)', "our name is Performing Arts Collective Alliance"], hint: "Leave a blank line between paragraphs. Supports basic Markdown." }
+          - { label: "Levels: heading", name: levels_heading, widget: string }
+          - { label: "Levels: note under the heading", name: levels_note, widget: text, required: false }
+          - label: "Levels"
+            name: levels
+            widget: list
+            label_singular: "Level"
+            summary: "{{fields.price}}  ·  {{fields.name}}"
+            hint: "Lowest price first. The dropdown on the inquiry form updates to match."
+            fields:
+              - { label: "Level name", name: name, widget: string }
+              - { label: "Price", name: price, widget: string, hint: "e.g. $250" }
+              - { label: "What they get", name: benefits, widget: text, hint: "One benefit per line. List everything this level includes." }
+          - { label: "Form: heading", name: form_heading, widget: string }
+          - { label: "Form: intro", name: form_intro, widget: text, required: false, pattern: *proper_name }
+          - { label: "Form: button", name: form_button, widget: string }
+          - { label: "Contact name", name: contact_name, widget: string, required: false }
+          - { label: "Contact title", name: contact_role, widget: string, required: false }
+          - { label: "Contact email", name: contact_email, widget: string, required: false, hint: "The phone number shown next to it comes from Site Settings." }
+          - { label: "Card: title", name: card_title, widget: string, hint: "The Sponsor card on Get Involved and the home page." }
+          - { label: "Card: text", name: card_text, widget: text, pattern: *proper_name, hint: "Type {price} where the lowest price should go. It fills in from the first level." }
+          - { label: "Card: link", name: card_link, widget: string }
+          - { label: "Link preview: title", name: page_title, widget: string, pattern: *proper_name, hint: "Shows in the browser tab and when someone shares the link." }
+          - { label: "Link preview: text", name: page_description, widget: text, pattern: *proper_name, hint: "The line under the title when the link is shared, and on Google." }
+
   - name: sponsors
     label: Sponsors
     label_singular: Sponsor

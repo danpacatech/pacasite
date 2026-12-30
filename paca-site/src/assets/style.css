@@ -820,3 +820,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .signup-submit{margin-top:8px}
 .signup-thanks{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:28px 24px;max-width:640px;margin-top:24px}
 .signup-thanks p{font-size:1.15rem;color:var(--fg);margin:0}
+
+/* sponsorship levels: names step up in size, like billing on a poster */
+.tiers{list-style:none;border-top:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr);column-gap:32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.tier-name{grid-column:2;grid-row:1;font-family:var(--display);font-weight:380;font-size:calc(1.4rem + var(--i,0)*.26rem);line-height:1.08;letter-spacing:-.01em}
+.tier-price{grid-column:1;grid-row:1;font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.08;color:var(--magenta);font-variant-numeric:lining-nums tabular-nums}
+.tier-gets{grid-column:3;grid-row:1;list-style:none;color:var(--fog);font-size:1.02rem;line-height:1.5}
+.tier-gets li{position:relative;padding-left:20px}
+.tier-gets li+li{margin-top:7px}
+.tier-gets li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--magenta)}
+@media(max-width:860px){
+  .tier{grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:12px;padding:22px 0}
+  .tier-name{grid-column:1;font-size:calc(1.3rem + var(--i,0)*.15rem)}
+  .tier-price{grid-column:2}
+  .tier-gets{grid-column:1 / -1;grid-row:2;max-width:60ch}
+}
+.sponsor-copy a{color:var(--magenta);text-decoration:underline}
+.sponsor-note{color:var(--fog);max-width:760px;margin:-24px 0 30px}
+.sponsor-note p+p{margin-top:12px}
+.sponsor-contact{display:flex;flex-wrap:wrap;gap:6px 28px;margin:-12px 0 32px;color:var(--fog)}
+.sponsor-contact b{font-weight:600;color:var(--cream)}
+.sponsor-contact a{color:var(--magenta)}
+/* dropdown arrow */
+.rform .sel{position:relative}
+.rform .sel::after{content:"";position:absolute;right:19px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--fog);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.rform .sel select{padding-right:44px}
+/* four involve cards: two by two on tablets instead of three and a stray */
+@media(min-width:842px) and (max-width:1109px){.involve:has(>.inv:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
