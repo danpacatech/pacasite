@@ -1,6 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
-const ADMIN_EMAILS = ["dan@paca1505.org", "megs@paca1505.org"];
+// Who gets signup, cancellation and roster emails, and volunteers' replies.
+const ADMIN_EMAILS = ["dan@paca1505.org"];
 const LIVE_URL = process.env.URL || "https://paca1505.org";
 
 // Staging copies (branch deploys and deploy previews have "--" in their
@@ -33,7 +34,7 @@ async function sendEmail(to, subject, html, onceKey) {
     headers,
     body: JSON.stringify({
       from: "PACA Volunteers <volunteers@paca1505.org>",
-      reply_to: ["dan@paca1505.org", "megs@paca1505.org"],
+      reply_to: ADMIN_EMAILS,
       to: recipients,
       subject,
       html
@@ -59,7 +60,9 @@ export default async (req, context) => {
   const url = new URL(req.url);
   STAGING = isStaging(req, context);
   SITE_URL = STAGING ? url.origin : LIVE_URL;
-  const STORE_NAME = STAGING ? "paca-volunteer-staging" : "paca-volunteer";
+  // "strong" always reads the latest list. Signups are read, changed and saved back
+  // as one list, so an old copy could wipe out a signup made seconds earlier.
+  const STORE = { name: STAGING ? "paca-volunteer-staging" : "paca-volunteer", consistency: "strong" };
   const action = url.searchParams.get("action") || "";
   const qp = (k) => url.searchParams.get(k) || "";
 
@@ -67,7 +70,7 @@ export default async (req, context) => {
   if (action === "cancel") {
     const token = clean(qp("token"), 60);
     if (!token) return j({ error: "invalid token" }, 400);
-    const store = getStore(STORE_NAME);
+    const store = getStore(STORE);
     const signups = await store.get("signups", { type: "json" }) || [];
     const idx = signups.findIndex(s => s.cancelToken === token);
     if (idx === -1) return j({ error: "not found" }, 404);
@@ -103,7 +106,7 @@ export default async (req, context) => {
 
   let body = {};
   if (req.method === "POST") { try { body = await req.json(); } catch (e) {} }
-  const store = getStore(STORE_NAME);
+  const store = getStore(STORE);
   const get = async (k, d) => { const v = await store.get(k, { type: "json" }); return v == null ? d : v; };
 
   if (action === "events") {
