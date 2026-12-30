@@ -1,3 +1,7 @@
+# The PACA calendar. If it ever moves, change the address in both lines.
+/cal https://paca-calendar.netlify.app/ 302
+/cal/* https://paca-calendar.netlify.app/:splat 302
+
 # Old addresses of images that were converted to smaller web copies
 /assets/uploads/1000036490.png  /assets/uploads/1000036490.jpg  301
 /assets/uploads/1000036754.png  /assets/uploads/1000036754.jpg  301
