@@ -1,0 +1,64 @@
+---
+layout: base.njk
+eleventyComputed:
+  title: "{{ sponsorship.page_title | safe }}"
+  description: "{{ sponsorship.page_description | safe }}"
+---
+{# The words, levels, prices and contact on this page are edited in the CMS under Sponsor Page (src/_data/sponsorship.json). The phone number comes from Site Settings. #}
+{% set s = sponsorship %}
+<section class="page-head">
+  <div class="wrap">
+    {% if s.eyebrow %}<div class="eyebrow label">{{ s.eyebrow }}</div>{% endif %}
+    <h1>{{ s.headline }}{% if s.headline_accent %} <em>{{ s.headline_accent }}</em>{% endif %}</h1>
+    <div class="sponsor-copy">{{ s.intro | markdownify | safe }}</div>
+  </div>
+</section>
+
+<section class="block" id="levels">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>{{ s.levels_heading }}</h2></div>
+    {% if s.levels_note %}<div class="sponsor-note sponsor-copy rv">{{ s.levels_note | markdownify | safe }}</div>{% endif %}
+    <ol class="tiers">
+      {% for l in s.levels %}
+      <li class="tier rv" style="--i:{{ loop.index0 }}">
+        <h3 class="tier-name">{{ l.name }}</h3>
+        <div class="tier-price">{{ l.price }}</div>
+        <ul class="tier-gets">
+          {% for b in (l.benefits or "").split("\n") %}{% if b | trim %}<li>{{ b | trim }}</li>{% endif %}{% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="inquire" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>{{ s.form_heading }}</h2></div>
+    {% if s.form_intro %}<div class="sponsor-note sponsor-copy rv">{{ s.form_intro | markdownify | safe }}</div>{% endif %}
+    <div class="sponsor-contact rv">
+      {% if s.contact_name %}<span><b>{{ s.contact_name }}</b>{% if s.contact_role %}, {{ s.contact_role }}{% endif %}</span>{% endif %}
+      {% if s.contact_email %}<a href="mailto:{{ s.contact_email | trim }}">{{ s.contact_email | trim }}</a>{% endif %}
+      <a href="tel:+1{{ site.phone | replace(r/\D/g, '') }}">{{ site.phone }}</a>
+    </div>
+    <form name="sponsor-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="rform rv">
+      <input type="hidden" name="form-name" value="sponsor-inquiry">
+      <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+      <div><label for="sp-business">Business name *</label><input id="sp-business" type="text" name="business" required autocomplete="organization"></div>
+      <div><label for="sp-name">Your name *</label><input id="sp-name" type="text" name="name" required autocomplete="name"></div>
+      <div><label for="sp-email">Email *</label><input id="sp-email" type="email" name="email" required autocomplete="email"></div>
+      <div><label for="sp-phone">Phone</label><input id="sp-phone" type="tel" name="phone" autocomplete="tel"></div>
+      <div class="full"><label for="sp-level">Level you're interested in</label>
+        <div class="sel">
+          <select id="sp-level" name="level">
+            <option>Not sure yet</option>
+            {% for l in s.levels %}<option>{{ l.name }} ({{ l.price }})</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="full"><label for="sp-message">Anything else?</label><textarea id="sp-message" name="message" placeholder="e.g. a show you have in mind, or the best time to reach you"></textarea></div>
+      <div class="full"><button class="btn btn-primary" type="submit">{{ s.form_button or "Send inquiry" }}</button></div>
+    </form>
+  </div>
+</section>

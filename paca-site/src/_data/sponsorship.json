@@ -1,0 +1,46 @@
+{
+  "eyebrow": "2027 theatrical season",
+  "headline": "Sponsor",
+  "headline_accent": "ACT II",
+  "intro": "Every great production deserves a second act. In 2027 the Performing Arts Collective Alliance (PACA) launches ours: a curated theatrical season with performer talkbacks, VIP events and educational programming, plus a new Arts Incubator Program for local artists and entrepreneurs.\n\nYour sponsorship puts your business in front of our audiences before and after the show, and invests in the performing arts in Erie.",
+  "levels_heading": "Sponsorship levels",
+  "levels_note": "Prices are annual.",
+  "levels": [
+    {
+      "name": "Supporting Player",
+      "price": "$250",
+      "benefits": "Your logo in all printed theatrical programs"
+    },
+    {
+      "name": "Featured Performer",
+      "price": "$500",
+      "benefits": "Your logo and a quarter-page ad in all printed theatrical programs"
+    },
+    {
+      "name": "Headliner",
+      "price": "$1,000",
+      "benefits": "Your logo and a half-page ad in all printed theatrical programs\nA place in digital season promotions"
+    },
+    {
+      "name": "Spotlight Sponsor",
+      "price": "$2,500",
+      "benefits": "Your logo and a half-page ad in all printed theatrical programs\nA place in digital season promotions\nYour logo on season billboards\nOne VIP opening-night event for a selected production"
+    },
+    {
+      "name": "Standing Ovation Sponsor",
+      "price": "$5,000",
+      "benefits": "Your logo and a full-page ad in all printed theatrical programs\nA place in digital season promotions\nYour logo on season billboards\nRecognition in all verbal promotional announcements\nVIP opening-night events for two productions"
+    }
+  ],
+  "form_heading": "Become a sponsor",
+  "form_intro": "Tell us about your business and we'll be in touch, or reach out to us directly.",
+  "form_button": "Send inquiry",
+  "contact_name": "Margo Wolfe",
+  "contact_role": "Act II Director",
+  "contact_email": "margo@paca1505.org",
+  "card_title": "Sponsor",
+  "card_text": "Put your business in front of our audiences all season. 2027 sponsorships start at {price}.",
+  "card_link": "See the levels",
+  "page_title": "Sponsor the 2027 Season",
+  "page_description": "Sponsor the 2027 season at the Performing Arts Collective Alliance (PACA) in downtown Erie: program ads, season billboards, and VIP opening nights for your business."
+}
