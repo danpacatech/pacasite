@@ -25,4 +25,4 @@ Directed by JR Fabin, assisted by Marnie Foss.
 **Performances:** March 12, 13, 18, 19, 20, 26 & 27, 2027 Doors 7:00pm · Show 7:30pm Matinee on March 21 Doors 1:30pm Show 2:00pm
 **Content advisory:** Contains strong language, depictions of drug and alcohol use, and mature themes including addiction and recovery. Recommended for ages 16+.
 
-Produced by special arrangement with Concord Theatricals on behalf of Samuel French, Inc.
+PEOPLE, PLACES AND THINGS is presented by arrangement with Concord Theatricals on behalf of Dramatists Play Service.
